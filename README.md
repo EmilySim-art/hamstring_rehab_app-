@@ -1,17 +1,50 @@
-# hamstring_rehab_app
+# 햄스트링 재활 운동 앱 (hamstring_rehab_app)
 
-A new Flutter project.
+아크로바틱 도중 햄스트링을 다친 사용자가 매일 재활 운동을 잊지 않고 꾸준히 할 수 있도록 돕는 Flutter 앱입니다.
 
-## Getting Started
+## 주요 기능
+- 매일 원하는 시간에 재활 운동 알림 (푸시 알림 탭 시 오늘의 운동 화면으로 이동)
+- 운동별 자세 일러스트 + 카운트다운 타이머
+- 운동 완료 시 통증 정도(0~10)와 컨디션 메모 기록
+- 연속 운동일수(Streak) 표시
+- 캘린더에서 날짜별 운동 기록/통증 색상 확인, 탭하면 그날 메모 팝업
 
-This project is a starting point for a Flutter application.
+## 시작하기
 
-A few resources to get you started if this is your first Flutter project:
+```
+flutter pub get
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 안드로이드 기기/에뮬레이터에서 실행
+```
+flutter run -d android
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 웹으로 로컬 미리보기
+개발 중 빠르게 화면을 확인할 때는 release 빌드 후 정적 서버로 띄우는 방식을 권장합니다
+(디버그 웹서버는 환경에 따라 불안정할 수 있음).
+
+```
+flutter build web
+cd build/web
+npx serve -l 8877 .
+```
+
+브라우저에서 아래 주소로 접속하면 미리보기를 볼 수 있습니다.
+
+```
+http://127.0.0.1:8877
+```
+
+> 이 주소는 로컬(내 컴퓨터)에서만 열립니다. 다른 컴퓨터에서는 접속할 수 없습니다.
+
+## 폴더 구조
+```
+lib/
+├── core/        # 테마, 상수, 유틸
+├── models/      # 데이터 모델
+├── data/        # 저장소 (SharedPreferences 기반)
+├── services/    # 로컬 알림 서비스
+├── providers/   # 상태관리 (Provider/ChangeNotifier)
+└── screens/     # 홈, 운동, 설정, 캘린더 화면
+```
